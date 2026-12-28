@@ -1234,9 +1234,14 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         ${related.map(r => `
                             <button onclick="openAppModal('${r.id}')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-violet-500/50 text-left transition-colors">
-                                <div class="w-9 h-9 rounded-lg bg-gradient-to-br ${r.gradient} flex items-center justify-center text-white shrink-0">
-                                    <i data-lucide="${r.icon}" class="w-4 h-4"></i>
-                                </div>
+                                ${r.iconImg
+                                    ? `<div class="w-9 h-9 rounded-lg bg-gradient-to-br ${r.gradient} flex items-center justify-center text-white shrink-0 overflow-hidden">
+                                            <img src="${r.iconImg}" alt="${r.name}" class="w-full h-full object-cover" onerror="this.onerror=null;this.parentElement.innerHTML='<i data-lucide=\\'${r.icon}\\' class=\\'w-4 h-4\\'></i>';lucide.createIcons();">
+                                       </div>`
+                                    : `<div class="w-9 h-9 rounded-lg bg-gradient-to-br ${r.gradient} flex items-center justify-center text-white shrink-0">
+                                            <i data-lucide="${r.icon}" class="w-4 h-4"></i>
+                                       </div>`
+                                }
                                 <div class="min-w-0">
                                     <div class="text-xs font-bold truncate">${r.name}</div>
                                     <div class="text-[11px] text-zinc-500">${r.version}</div>
