@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MX Modder — Android App & Game Directory</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Scrollbar for horizontal category pills and dark mode aesthetics */
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 92, 246, 0.6);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .glass-nav {
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        /* iPhone Liquid Glass UI System */
+        .ios-glass-bg {
+            background:
+                radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.22), transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.18), transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.14), transparent 45%),
+                #09090b;
+            background-attachment: fixed;
+            background-size: 135% 135%, 135% 135%, 135% 135%, 100% 100%;
+            animation: ambient-float 16s ease-in-out infinite;
+            will-change: background-position;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .glass-nav {
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+        }
+        /* iPhone Liquid Glass UI System */
+        .ios-glass-bg {
+            background:
+                radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.22), transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.18), transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.14), transparent 45%),
+                #09090b;
+            background-attachment: fixed;
+            background-size: 135% 135%, 135% 135%, 135% 135%, 100% 100%;
+            animation: ambient-float 14s ease-in-out infinite;
+        }
+        html:not(.dark) .ios-glass-bg {
+            background:
+                radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.16), transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.14), transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.12), transparent 45%),
+                #f4f4f8;
+            background-attachment: fixed;
+            background-size: 135% 135%, 135% 135%, 135% 135%, 100% 100%;
+            animation: ambient-float 14s ease-in-out infinite;
+        }
+        .ios-glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+        .dark .ios-glass-card {
+            background: rgba(24, 24, 32, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+        .ios-glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.55);
+            background: rgba(255, 255, 255, 0.78);
+        }
+        .dark .ios-glass-card:hover {
+            background: rgba(34, 34, 46, 0.68);
+            border-color: rgba(167, 139, 250, 0.55);
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        .animate-pulse-dot {
+            animation: pulse-dot 2s infinite;
+        }
+        /* ==================== 3X ANIMATION SYSTEM ==================== */
+        @keyframes ambient-float {
+            0%, 100% {
+                background-position: 0% 0%, 100% 0%, 50% 100%, 0% 0%;
+            }
+            50% {
+                background-position: 10% 12%, 90% 10%, 44% 90%, 0% 0%;
+            }
+        }
+        @keyframes card-fade-up {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        @keyframes modal-spring-in {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(0.92);
+            }
+        /* ==================== 5X ULTRA-SMOOTH ANIMATION SYSTEM ==================== */
+        @keyframes ambient-float {
+            0%, 100% {
+                background-position: 0% 0%, 100% 0%, 50% 100%, 0% 0%;
+            }
+            50% {
+                background-position: 10% 12%, 90% 10%, 44% 90%, 0% 0%;
+            }
+        }
+        @keyframes card-fade-up {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.975) translateZ(0);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) translateZ(0);
+            }
+        }
+        @keyframes modal-spring-in {
+            0% {
+                opacity: 0;
+                transform: translateY(28px) scale(0.94) translateZ(0);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) translateZ(0);
+            }
+        }
+        @keyframes shimmer-sweep {
+            0% { transform: translateX(-130%) skewX(-18deg); }
+            100% { transform: translateX(240%) skewX(-18deg); }
+        }
+        @keyframes gradient-flow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .animate-gradient-flow {
+            background-size: 200% 200%;
+            animation: gradient-flow 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        .anim-3x-card {
+            position: relative;
+            overflow: hidden;
+            animation: card-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+            will-change: transform, opacity;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .anim-3x-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: 48%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+            transform: translateX(-130%) skewX(-18deg);
+            pointer-events: none;
+        }
+        .anim-3x-card:hover {
+            transform: translateY(-4px) scale(1.012) translateZ(0);
+            box-shadow: 0 20px 44px rgba(139, 92, 246, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        }
+        .anim-3x-card:hover::after {
+            animation: shimmer-sweep 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .anim-3x-card:active {
+            transform: translateY(-1px) scale(0.985) translateZ(0);
+            transition-duration: 0.2s;
+        }
+        .anim-3x-modal {
+            animation: modal-spring-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+            will-change: transform, opacity;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        button, a {
+            transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        button:active, a:active {
+            transform: scale(0.96);
+            transition-duration: 0.18s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ios-glass-bg, .anim-3x-card, .anim-3x-modal, .animate-gradient-flow, .animate-pulse-dot {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="ios-glass-bg text-zinc-900 dark:text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-violet-500/30 selection:text-violet-300">
+
+    <!-- ==================== TOP NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 w-full border-b border-white/40 dark:border-white/10 bg-white/60 dark:bg-[#09090b]/55 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-2.5 shrink-0 text-left">
+                    <div class="w-9 h-9 rounded-xl overflow-hidden shadow-md border border-white/20">
+                        <img src="18232_2.png" alt="MX Modder" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/64x64/121216/8b5cf6?text=MX'">
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-extrabold text-base tracking-tight">MX <span class="text-violet-600 dark:text-violet-400">Modder</span></div>
+                        <div class="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">Verified Apps</div>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="navigateTo('home')" data-route="home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Home</button>
+                    <button onclick="navigateTo('apps')" data-route="apps" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Apps</button>
+                    <button onclick="navigateTo('releasers')" data-route="releasers" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Releasers</button>
+                    <button onclick="navigateTo('install-guide')" data-route="install-guide" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Install Guide</button>
+                    <button onclick="navigateTo('changelog')" data-route="changelog" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Changelog</button>
+                    <button onclick="navigateTo('status')" data-route="status" class="nav-link px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Status
+                    </button>
+                </nav>
+
+                <!-- Right Actions: Search, Theme, Sign In, Mobile Menu -->
+                <div class="flex items-center gap-2 flex-1 justify-end max-w-md">
+                    <div class="relative hidden sm:block flex-1 max-w-xs">
+                        <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input
+                            id="global-search-input"
+                            type="text"
+                            placeholder="Search apps, games..."
+                            oninput="handleGlobalSearch(this.value)"
+                            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-violet-500 transition-all placeholder:text-zinc-500"
+                        >
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()" aria-label="Toggle theme" class="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/50 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 transition-colors">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+
+                    <!-- Sign In Button -->
+                    <button onclick="openSignInModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 hover:opacity-90 transition-opacity shrink-0">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                        Sign In
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">
+                        <i data-lucide="menu" id="mobile-menu-icon" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090b] px-4 py-3 space-y-2">
+            <div class="relative mb-3 sm:hidden">
+                <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input type="text" placeholder="Search apps, games..." oninput="handleGlobalSearch(this.value)" class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-violet-500">
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="navigateTo('home'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">Home</button>
+                <button onclick="navigateTo('apps'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">Apps</button>
+                <button onclick="navigateTo('releasers'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">Releasers</button>
+                <button onclick="navigateTo('install-guide'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">Install Guide</button>
+                <button onclick="navigateTo('changelog'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">Changelog</button>
+                <button onclick="navigateTo('status'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Status
+                </button>
+            </div>
+            <button onclick="openSignInModal(); toggleMobileMenu()" class="w-full mt-2 py-2.5 rounded-xl text-sm font-semibold bg-violet-600 text-white hover:bg-violet-700">Sign In</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN SPA CONTENT CONTAINER ==================== -->
+    <main id="app-content" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Dynamic views will be injected here via JavaScript -->
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090b] mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg overflow-hidden shadow-md">
+                            <img src="18232_2.png" alt="MX Modder" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/64x64/121216/8b5cf6?text=MX'">
+                        </div>
+                        <span class="font-extrabold text-xl tracking-tight">MX <span class="text-violet-600 dark:text-violet-400">Modder</span></span>
+                    </div>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-md leading-relaxed">
+                        A clean, community-driven index of modified Android apps and games. Every listing includes SHA-256 checksums, multi-engine scan results, and direct links with zero shortlinks.
+                    </p>
+                    <p class="text-xs text-zinc-500">Demo Portal Notice: All app listings, checksums, and downloads shown here are illustrative mock data for demonstration purposes.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-sm mb-3 text-zinc-900 dark:text-zinc-100">Navigation</h4>
+                    <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+                        <li><button onclick="navigateTo('apps')" class="hover:text-violet-500 transition-colors">Apps Directory</button></li>
+                        <li><button onclick="navigateTo('releasers')" class="hover:text-violet-500 transition-colors">Verified Releasers</button></li>
+                        <li><button onclick="navigateTo('install-guide')" class="hover:text-violet-500 transition-colors">Install Guide</button></li>
+                        <li><button onclick="navigateTo('changelog')" class="hover:text-violet-500 transition-colors">Changelog</button></li>
+                        <li><button onclick="navigateTo('status')" class="hover:text-violet-500 transition-colors">System Status</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-sm mb-3 text-zinc-900 dark:text-zinc-100">Legal & Policies</h4>
+                    <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+                        <li><button onclick="openLegalModal('dmca')" class="hover:text-violet-500 transition-colors">DMCA Notice</button></li>
+                        <li><button onclick="openLegalModal('disclaimer')" class="hover:text-violet-500 transition-colors">Disclaimer</button></li>
+                        <li><button onclick="openLegalModal('terms')" class="hover:text-violet-500 transition-colors">Terms of Service</button></li>
+                        <li><a href="https://t.me/MXmodder404" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors flex items-center gap-1.5">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i> Telegram Channel
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <span>&copy; 2026 MX Modder Directory. All rights reserved.</span>
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    All systems operational • 0/92 Clean Index
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- App Detail Modal -->
+    <div id="app-detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/50 backdrop-blur-md flex items-start sm:items-center justify-center p-4">
+        <div class="relative w-full max-w-3xl ios-glass-card anim-3x-modal rounded-3xl shadow-2xl overflow-hidden my-4 sm:my-8">
+            <!-- Modal Header Close -->
+            <button onclick="closeAppModal()" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/60 dark:bg-white/10 backdrop-blur-md text-zinc-700 dark:text-zinc-200 hover:scale-105 transition-all border border-white/30 dark:border-white/15">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="app-detail-content" class="p-6 sm:p-8">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign In Modal -->
+    <div id="signin-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="relative w-full max-w-md ios-glass-card anim-3x-modal rounded-3xl shadow-2xl p-6 sm:p-8">
+            <button onclick="closeSignInModal()" class="absolute top-4 right-4 p-2 rounded-xl text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center">
+                    <i data-lucide="log-in" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold">Sign in to MX Modder</h3>
+                    <p class="text-xs text-zinc-500">Sync bookmarks & get update alerts</p>
+                </div>
+            </div>
+            <form onsubmit="handleSignInSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">Email or Username</label>
+                    <input type="text" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-violet-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">Password</label>
+                    <input type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-violet-500 text-sm">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm transition-colors">
+                    Sign In
+                </button>
+            </form>
+            <p class="text-center text-xs text-zinc-500 mt-5">Demo mode: Submitting will show a signed-in confirmation toast.</p>
+        </div>
+    </div>
+
+    <!-- Legal Info Modal -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="relative w-full max-w-lg ios-glass-card anim-3x-modal rounded-3xl shadow-2xl p-6 sm:p-8">
+            <button onclick="closeLegalModal()" class="absolute top-4 right-4 p-2 rounded-xl text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 id="legal-modal-title" class="text-xl font-bold mb-3">Policy</h3>
+            <div id="legal-modal-body" class="text-sm text-zinc-600 dark:text-zinc-300 space-y-3 leading-relaxed"></div>
+            <button onclick="closeLegalModal()" class="mt-6 w-full py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">Close</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
+    <script>
+        // --- STATE ---
+        let currentRoute = 'home';
+        let selectedCategory = 'All';
+        let searchQuery = '';
+        let catalogSort = 'latest';
+        const CATEGORIES = ['All', 'Game', 'Movie', 'Edit Video', 'Video Editor', 'Photo Editor', 'VPN', 'Panel Game'];
+        const APPS_DATA = [
+            {
+                id: 'Mx1',
+                name: 'Movie box',
+                package: 'com.community.oneroom',
+                category: 'Movie',
+                version: 'v4.0.05.1217.02',
+                size: '82 MB',
+                android: 'Android 7.0+',
+                rating: 4.9,
+                downloads: '240K',
+                modTag: 'Free Movies & TV',
+                features: ['Free Movies & TV', 'HD Streaming', 'No Ads', 'Fast Download'],
+                releaser: '2026-12-28',
+                updated: '2026-12-28',
+                downloadUrl: 'https://devuploads.com/jt79uklg4kh9',
+                sha256: 'a1b2c3d4e5f60718293a4b5c6d7e8f901234567890abcdef1234567890abcdef',
+                scanDate: 'Dec 28, 2026',
+                gradient: 'from-cyan-500 to-blue-600',
+                icon: 'film',
+                iconImg: '18227_2.png',
+                description: 'Movie box Premium Apps'
+            },
+            {
+                id: 'Mx2',
+                name: 'Youtube Premium',
+                package: 'com.google.android.youtube',
+                category: 'Video Editor',
+                version: 'v21.40.161',
+                size: '118.4 MB',
+                android: 'Android 8.0+',
+                rating: 4.9,
+                downloads: '320K',
+                modTag: 'Premium Unlocked',
+                features: ['Ads Removed', 'Background Play', 'PiP Mode', 'SponsorBlock'],
+                releaser: '2026-12-28',
+                updated: '2026-12-28',
+                downloadUrl: 'https://devuploads.com/j4e6s4sbcfbo',
+                sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+                scanDate: 'Dec 28, 2026',
+                gradient: 'from-red-500 to-rose-600',
+                icon: 'youtube',
+                description: 'Youtube Premium Apps'
+            },
+            {
+                id: 'Mx3',
+                name: 'Proton VPN',
+                package: 'ch.protonvpn.android',
+                category: 'VPN',
+                version: 'v5.22.3.0',
+                size: '59 MB',
+                android: 'Android 8.0+',
+                rating: 4.9,
+                downloads: '195K',
+                modTag: 'Premium Unlocked',
+                features: ['High-Speed Servers', 'No Logs Policy', 'Ad & Malware Blocker', 'Kill Switch'],
+                releaser: '2026-12-28',
+                updated: '2026-12-28',
+                downloadUrl: 'https://devuploads.com/b1xu8bqrcd9f',
+                sha256: '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08',
+                scanDate: 'Dec 28, 2026',
+                gradient: 'from-violet-600 to-indigo-600',
+                icon: 'shield',
+                description: 'Proton VPN Premium Apps'
+            },
+            {
+                id: 'Mx4',
+                name: 'Micro GServices',
+                package: 'app.revanced.android.gms',
+                category: 'Utilities',
+                version: 'v0.3.13.2.250932',
+                size: '100 MB',
+                android: 'Android 8.0+',
+                rating: 4.9,
+                downloads: '215K',
+                modTag: 'GMS Core Support',
+                features: ['YouTube Sign-In', 'Background Services', 'Low Battery Usage', 'Verified Clean'],
+                releaser: '2026-12-28',
+                updated: '2026-12-28',
+                downloadUrl: 'https://devuploads.com/t0wt7zkvxzx8',
+                sha256: '4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce',
+                scanDate: 'Dec 28, 2026',
+                gradient: 'from-blue-500 to-indigo-600',
+                icon: 'cpu',
+                description: 'Micro GServices Premium Apps'
+            },
+            {
+                id: 'Mx5',
+                name: 'Mx Player',
+                package: 'com.mxtech.videoplayer.ad',
+                category: 'Video Editor',
+                version: 'v1.98.4',
+                size: '93 MB',
+                android: 'Android 7.0+',
+                rating: 4.9,
+                downloads: '310K',
+                modTag: 'Premium Unlocked',
+                features: ['Ad-Free Playback', 'All Codecs Supported', 'Hardware Acceleration', 'Subtitles Support'],
+                releaser: '2026-12-28',
+                updated: '2026-12-28',
+                downloadUrl: 'https://devuploads.com/bxndtfy5pdkm',
+                sha256: '6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b',
+                scanDate: 'Dec 28, 2026',
+                gradient: 'from-sky-500 to-blue-600',
+                icon: 'play-circle',
+                description: 'Mx Player Premium Apps'
+            },
+            {
+                id: 'Mx6',
+                name: 'DocMaster PDF',
+                package: 'com.docmaster.pdf.reader',
+                category: 'Business',
+                version: 'v7.2.0',
+                size: '38.4 MB',
+                android: 'Android 6.0+',
+                rating: 4.8,
+                downloads: '64.3K',
+                modTag: 'Ads Removed',
+                features: ['PDF Merge & Split', 'OCR Text Scanner', 'Digital Signatures', 'Ads Removed'],
+                releaser: '2026-12-28',
+                updated: '8 hours ago',
+                sha256: 'd4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35',
+                scanDate: 'Dec 27, 2026',
+                gradient: 'from-rose-500 to-red-700',
+                icon: 'file-text',
+                description: 'Complete office document viewer and PDF editor with annotation tools, password protection, and cloud sync.'
+            },
+            {
+                id: 'Mx7',
+                name: 'LinguaSpark Learn',
+                package: 'com.linguaspark.edu',
+                category: 'Education',
+                version: 'v5.48.2',
+                size: '49.6 MB',
+                android: 'Android 8.0+',
+                rating: 4.9,
+                downloads: '110K',
+                modTag: 'Plus Unlocked',
+                features: ['Offline Lessons', 'Unlimited Hearts', 'No Ads', 'Pronunciation AI'],
+                releaser: '2026-12-28',
+                updated: '12 hours ago',
+                sha256: '4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a',
+                scanDate: 'Dec 26, 2026',
+                gradient: 'from-emerald-400 to-cyan-600',
+                icon: 'graduation-cap',
+                description: 'Interactive language learning app supporting 30+ languages with bite-sized daily lessons and audio practice.'
+            },
+            {
+                id: 'Mx8',
+                name: 'WalletZen Tracker',
+                package: 'com.walletzen.finance',
+                category: 'Finance',
+                version: 'v4.11.0',
+                size: '22.1 MB',
+                android: 'Android 7.0+',
+                rating: 4.6,
+                downloads: '41.9K',
+                modTag: 'Pro Unlocked',
+                features: ['Budget Analytics', 'CSV/Excel Export', 'Biometric Lock', 'Ads Removed'],
+                releaser: '2026-12-28',
+                updated: '1 day ago',
+                sha256: 'ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d',
+                scanDate: 'Dec 26, 2026',
+                gradient: 'from-cyan-500 to-blue-600',
+                icon: 'wallet',
+                description: 'Privacy-first personal expense tracker with multi-currency support, recurring bills, and visual spending reports.'
+            },
+            {
+                id: 'Mx9',
+                name: 'PanelFlow Comics',
+                package: 'com.panelflow.comics',
+                category: 'Comics',
+                version: 'v2.9.4',
+                size: '27.5 MB',
+                android: 'Android 7.0+',
+                rating: 4.8,
+                downloads: '83.2K',
+                modTag: 'Ad-Free Build',
+                features: ['CBZ/CBR Support', 'AMOLED Dark Theme', 'Auto Panel Zoom', 'Offline Cache'],
+                releaser: '2026-12-28',
+                updated: '1 day ago',
+                sha256: 'e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683',
+                scanDate: 'Dec 25, 2026',
+                gradient: 'from-purple-500 to-indigo-700',
+                icon: 'book-open',
+                description: 'Sleek local comic and manga reader with smooth page curl animations and customizable library shelves.'
+            }
+        ];
+
+        // Automatically generate 300 total app folders/entries for line-by-line scrolling
+        (function generate200Apps() {
+            const targetCount = 300;
+            const namePrefixes = ['Pro', 'Ultra', 'Neo', 'Hyper', 'Lite', 'Max', 'Prime', 'Turbo', 'Pixel', 'Zen', 'Nova', 'Apex', 'Cloud', 'Stream', 'Pocket', 'Smart', 'Quick', 'Fast', 'Deep', 'Cyber'];
+            const nameCores = ['Player', 'Editor', 'Scanner', 'Downloader', 'Launcher', 'Browser', 'VPN', 'Cleaner', 'Recorder', 'Gallery', 'Music', 'Video', 'Notes', 'PDF', 'Camera', 'FileManager', 'Booster', 'Reader', 'Arcade', 'Racer'];
+            const iconPool = ['smartphone', 'play-circle', 'music', 'video', 'camera', 'file-text', 'shield', 'zap', 'gamepad-2', 'globe', 'folder', 'headphones', 'image', 'cpu', 'compass', 'book-open', 'palette', 'download-cloud'];
+            const gradPool = [
+                'from-violet-600 to-indigo-600',
+                'from-emerald-500 to-teal-600',
+                'from-blue-500 to-cyan-600',
+                'from-amber-500 to-orange-600',
+                'from-rose-500 to-pink-600',
+                'from-fuchsia-500 to-purple-600',
+                'from-sky-500 to-blue-600',
+                'from-lime-500 to-emerald-600'
+            ];
+            const modTags = ['Premium Unlocked', 'Pro Unlocked', 'Ads Removed', 'VIP Unlocked', 'All Unlocked', 'Lite Ad-Free'];
+            const releasers = ['2026-12-28'];
+            const catPool = CATEGORIES.filter(c => c !== 'All');
+
+            for (let i = APPS_DATA.length + 1; i <= targetCount; i++) {
+                const appName = `Anime ${i}`;
+                const cat = catPool[i % catPool.length];
+                const major = (i % 9) + 1;
+                const minor = (i * 3) % 10;
+                const patch = i % 20;
+                const sizeMb = (12 + (i * 7) % 140).toFixed(1);
+                const rating = (4.3 + ((i % 7) * 0.1)).toFixed(1);
+                const dlK = (10 + (i * 11) % 450);
+
+                APPS_DATA.push({
+                    id: `Mx${i}`,
+                    name: appName,
+                    package: `com.mxmodder.anime.${i}`,
+                    category: cat,
+                    version: `v${major}.${minor}.${patch}`,
+                    size: `${sizeMb} MB`,
+                    android: `Android ${6 + (i % 4)}.0+`,
+                    rating: Number(rating),
+                    downloads: `${dlK}K`,
+                    modTag: modTags[i % modTags.length],
+                    features: [modTags[i % modTags.length], 'Ads Removed', 'Fast Download', 'Verified Clean'],
+                    releaser: releasers[i % releasers.length],
+                    updated: `${(i % 23) + 1}h ago`,
+                    sha256: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b${String(i).padStart(8, '0')}`,
+                    scanDate: 'Dec 28, 2026',
+                    gradient: gradPool[i % gradPool.length],
+                    icon: iconPool[i % iconPool.length],
+                    description: `${appName} is a verified ${cat.toLowerCase()} Android app indexed on MX Modder with ${modTags[i % modTags.length].toLowerCase()} and zero shortlinks.`
+                });
+            }
+        })();
+
+        const RELEASERS_DATA = [
+            { name: 'KuroModz', role: 'Lead Maintainer', uploads: 412, trust: 'Verified Gold', latest: 'SpotiX Music v8.9.72', avatar: 'KM', color: 'from-violet-600 to-indigo-600' },
+            { name: 'AxiomLabs', role: 'Core Releaser', uploads: 328, trust: 'Verified Gold', latest: 'CapStudio Editor v12.4.0', avatar: 'AL', color: 'from-emerald-500 to-teal-600' },
+            { name: 'VortexSU', role: 'Utilities Specialist', uploads: 215, trust: 'Trusted Dev', latest: 'NovaFlow Launcher v8.1.3', avatar: 'VS', color: 'from-blue-500 to-cyan-500' },
+            { name: 'NightByte', role: 'Games & Media', uploads: 189, trust: 'Trusted Dev', latest: 'Cyber Drift Rush v3.2.1', avatar: 'NB', color: 'from-amber-500 to-rose-500' }
+        ];
+
+        const CHANGELOG_DATA = [
+            { date: 'Dec 28, 2026', version: 'Portal v3.4.0', type: 'Feature', desc: 'Added one-click SHA-256 verification badge and improved instant search latency across all categories.' },
+            { date: 'Dec 27, 2026', version: 'Index Update', type: 'Apps', desc: 'Indexed 18 updated releases including NovaFlow Launcher v8.1.3 and DocMaster PDF v7.2.0.' },
+            { date: 'Dec 24, 2026', version: 'Portal v3.3.2', type: 'Security', desc: 'Upgraded multi-engine scanner pipeline to 92 threat engines with automated daily rescanning.' },
+            { date: 'Dec 20, 2026', version: 'CDN Upgrade', type: 'Infra', desc: 'Expanded direct edge mirror capacity in Asia & Europe for faster zero-shortlink downloads.' }
+        ];
+
+        // --- THEME LOGIC ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('moddersu-theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('moddersu-theme', 'dark');
+            }
+        }
+        if (localStorage.getItem('moddersu-theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // --- NAVIGATION ---
+        function navigateTo(route) {
+            currentRoute = route;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateActiveNavLink();
+            renderView();
+        }
+
+        function updateActiveNavLink() {
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const isActive = btn.dataset.route === currentRoute;
+                btn.className = isActive
+                    ? 'nav-link px-3 py-2 rounded-lg text-sm font-semibold bg-violet-500/15 text-violet-600 dark:text-violet-400 transition-colors flex items-center gap-1.5'
+                    : 'nav-link px-3 py-2 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition-colors flex items-center gap-1.5';
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function handleGlobalSearch(value) {
+            searchQuery = value.trim().toLowerCase();
+            if (currentRoute !== 'apps' && searchQuery.length > 0) {
+                currentRoute = 'apps';
+                updateActiveNavLink();
+            }
+            renderView();
+        }
+
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            renderView();
+        }
+
+        function setCatalogSort(val) {
+            catalogSort = val;
+            renderView();
+        }
+
+        // --- RENDER VIEWS ---
+        function renderView() {
+            const container = document.getElementById('app-content');
+            switch (currentRoute) {
+                case 'home':
+                    container.innerHTML = renderHomeView();
+                    break;
+                case 'apps':
+                    container.innerHTML = renderAppsCatalogView();
+                    break;
+                case 'releasers':
+                    container.innerHTML = renderReleasersView();
+                    break;
+                case 'install-guide':
+                    container.innerHTML = renderInstallGuideView();
+                    break;
+                case 'changelog':
+                    container.innerHTML = renderChangelogView();
+                    break;
+                case 'status':
+                    container.innerHTML = renderStatusView();
+                    break;
+                default:
+                    container.innerHTML = renderHomeView();
+            }
+            lucide.createIcons();
+        }
+
+        function renderAppCard(app) {
+            const cardIconHtml = app.iconImg
+                ? `<img src="${app.iconImg}" alt="${app.name}" class="w-10 h-10 rounded-xl object-cover shadow-sm shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3" onerror="this.style.display='none'">`
+                : '';
+
+            return `
+                <article onclick="openAppModal('${app.id}')" class="group cursor-pointer rounded-2xl ios-glass-card anim-3x-card px-4 py-3 flex items-center justify-between gap-4 w-full">
+                    <div class="min-w-0 flex-1 text-left">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-violet-500/15 text-violet-600 dark:text-violet-400 border border-violet-500/25 shrink-0">${app.id}</span>
+                            <h3 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-white truncate group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">${app.name}</h3>
+                        </div>
+                        <div class="mt-0.5 flex items-center gap-2 flex-wrap">
+                            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 shrink-0">Apps Mods Premium</span>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">${app.version} • <span class="font-medium">${app.size}</span> • <span class="text-violet-500 font-medium">${app.releaser}</span></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                            ${app.modTag}
+                        </span>
+                        <span class="hidden md:flex items-center gap-1 text-xs font-semibold text-amber-500">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500"></i> ${app.rating}
+                        </span>
+                        ${cardIconHtml}
+                        <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-violet-600 group-hover:bg-violet-700 text-white text-xs font-semibold transition-colors">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Get
+                        </span>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderHomeView() {
+            const filteredApps = selectedCategory === 'All'
+                ? APPS_DATA
+                : APPS_DATA.filter(a => a.category === selectedCategory);
+
+            return `
+                <!-- Hero Section -->
+                <section class="relative overflow-hidden rounded-3xl ios-glass-card p-6 sm:p-10 lg:p-14 mb-8">
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-violet-600/20 dark:bg-violet-600/25 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-500/15 dark:bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="relative z-10 max-w-3xl">
+                        <a href="https://t.me/MXmodder404" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors mb-5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-dot"></span>
+                            Telegram Join MX Modder
+                        </a>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.1]">
+                            Free Android Apps <span class="bg-gradient-to-r from-violet-500 via-fuchsia-400 to-emerald-400 animate-gradient-flow bg-clip-text text-transparent">Premium Mods</span>
+                        </h1>
+
+                        <!-- Quick Search Bar -->
+                        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                            <div class="relative flex-1 max-w-md">
+                                <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" placeholder="Search Spotify, CapStudio, Launcher..." oninput="handleGlobalSearch(this.value)" class="w-full pl-11 pr-4 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700/80 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button onclick="navigateTo('apps')" class="px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm shadow-lg shadow-violet-600/25 transition-all flex items-center gap-2">
+                                    Browse Apps <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <a href="https://t.me/MXmodder404" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-semibold text-sm transition-colors flex items-center gap-2">
+                                    <i data-lucide="send" class="w-4 h-4 text-emerald-500"></i> Join Telegram
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Categories Horizontal Pills -->
+                <section class="mb-8">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-violet-500"></i> Categories
+                        </h2>
+                        <button onclick="navigateTo('apps')" class="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:underline">View all →</button>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+                        ${CATEGORIES.map(cat => `
+                            <button onclick="selectCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
+                                selectedCategory === cat
+                                    ? 'bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-600/20'
+                                    : 'bg-white dark:bg-[#121216] border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-violet-500/50'
+                            }">
+                                ${cat}
+                            </button>
+                        `).join('')}
+                    </div>
+                </section>
+
+                <!-- Popular & Trending Apps Grid -->
+                <section class="mb-12">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold flex items-center gap-2">
+                            <i data-lucide="flame" class="w-5 h-5 text-amber-500"></i> Popular & Trending
+                        </h2>
+                        <span class="text-xs text-zinc-500">${filteredApps.length} apps shown</span>
+                    </div>
+                    ${filteredApps.length > 0 ? `
+                        <div class="flex flex-col gap-2.5">
+                            ${filteredApps.map(renderAppCard).join('')}
+                        </div>
+                    ` : `
+                        <div class="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 p-10 text-center">
+                            <p class="text-sm text-zinc-500">No apps found in "${selectedCategory}" for this demo preview.</p>
+                            <button onclick="selectCategory('All')" class="mt-3 text-xs font-semibold text-violet-500 hover:underline">Reset category filter</button>
+                        </div>
+                    `}
+                </section>
+
+                <!-- Recently Updated Feed + Telegram Promo Grid -->
+                <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Recently Updated Feed -->
+                    <div class="lg:col-span-2 rounded-3xl ios-glass-card p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg font-bold flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> Recently Updated
+                            </h2>
+                            <button onclick="navigateTo('apps')" class="text-xs font-semibold text-violet-500 hover:underline">Full feed</button>
+                        </div>
+                        <div class="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+                            ${APPS_DATA.slice(0, 5).map(app => `
+                                <button onclick="openAppModal('${app.id}')" class="w-full py-3 flex items-center justify-between gap-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 px-2 -mx-2 rounded-xl transition-colors text-left">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-zinc-900 dark:text-white truncate">${app.name}</div>
+                                        <div class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold truncate">Apps Mods Premium</div>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <div class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">${app.version}</div>
+                                        <div class="text-[11px] text-zinc-500">${app.updated}</div>
+                                    </div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Telegram Promo Banner -->
+                    <div class="rounded-3xl ios-glass-card p-6 flex flex-col justify-between bg-gradient-to-br from-violet-600/10 via-transparent to-emerald-500/10">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-violet-600 text-white flex items-center justify-center shadow-lg mb-4">
+                                <i data-lucide="send" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-zinc-900 dark:text-white leading-tight">
+                                Why Join MX Modder on Telegram?
+                            </h3>
+                            <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                                <strong class="text-emerald-600 dark:text-emerald-400">Zero Shortlinks:</strong> Get direct, high-speed APK downloads, instant release alerts, and verified changelog notifications right in your chat.
+                            </p>
+                            <ul class="mt-4 space-y-2 text-xs text-zinc-600 dark:text-zinc-400">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> Direct mirror links</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> SHA-256 hash in every post</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> Request app updates</li>
+                            </ul>
+                        </div>
+                        <a href="https://t.me/MXmodder404" target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-3 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-bold text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i> Join Telegram Channel
+                        </a>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderAppsCatalogView() {
+            let list = APPS_DATA.filter(app => {
+                const matchCat = selectedCategory === 'All' || app.category === selectedCategory;
+                const matchQuery = !searchQuery || app.name.toLowerCase().includes(searchQuery) || app.category.toLowerCase().includes(searchQuery) || app.modTag.toLowerCase().includes(searchQuery);
+                return matchCat && matchQuery;
+            });
+
+            if (catalogSort === 'popular') list.sort((a, b) => b.rating - a.rating);
+            if (catalogSort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+
+            return `
+                <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Apps Directory</h1>
+                        <p class="text-sm text-zinc-500 mt-1">Browse all verified Android apps and games.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select onchange="setCatalogSort(this.value)" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#121216] border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                            <option value="latest" ${catalogSort === 'latest' ? 'selected' : ''}>Sort: Latest</option>
+                            <option value="popular" ${catalogSort === 'popular' ? 'selected' : ''}>Sort: Top Rated</option>
+                            <option value="name" ${catalogSort === 'name' ? 'selected' : ''}>Sort: A–Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Category Pills -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-4">
+                    ${CATEGORIES.map(cat => `
+                        <button onclick="selectCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border transition-all ${
+                            selectedCategory === cat
+                                ? 'bg-violet-600 text-white border-violet-600'
+                                : 'bg-white dark:bg-[#121216] border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300'
+                        }">${cat}</button>
+                    `).join('')}
+                </div>
+
+                ${list.length > 0 ? `
+                    <div class="flex flex-col gap-2.5">
+                        ${list.map(renderAppCard).join('')}
+                    </div>
+                ` : `
+                    <div class="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 p-14 text-center">
+                        <i data-lucide="search-x" class="w-10 h-10 text-zinc-400 mx-auto mb-3"></i>
+                        <h3 class="font-bold text-base">No matching apps found</h3>
+                        <p class="text-xs text-zinc-500 mt-1">Try clearing your search query or switching to "All" categories.</p>
+                        <button onclick="searchQuery=''; selectedCategory='All'; document.getElementById('global-search-input').value=''; renderView();" class="mt-4 px-4 py-2 rounded-xl bg-violet-600 text-white text-xs font-semibold">Reset Filters</button>
+                    </div>
+                `}
+            `;
+        }
+
+        function renderReleasersView() {
+            return `
+                <div class="mb-8">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Verified Releasers</h1>
+                    <p class="text-sm text-zinc-500 mt-1">Community maintainers whose uploads pass automated SHA-256 and 92-engine security checks.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${RELEASERS_DATA.map(r => `
+                        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-5 flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${r.color} flex items-center justify-center text-white font-extrabold text-lg shrink-0">
+                                ${r.avatar}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-bold text-base">${r.name}</h3>
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                        <i data-lucide="badge-check" class="w-3 h-3"></i> ${r.trust}
+                                    </span>
+                                </div>
+                                <p class="text-xs text-zinc-500 mt-0.5">${r.role} • <strong class="text-zinc-700 dark:text-zinc-300">${r.uploads}</strong> verified uploads</p>
+                                <p class="text-xs text-zinc-500 mt-2 truncate">Latest: <span class="text-violet-600 dark:text-violet-400 font-medium">${r.latest}</span></p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderInstallGuideView() {
+            const steps = [
+                { num: '01', title: 'Download the APK', desc: 'Select your desired app from the directory, verify the version and Android requirement, then click Download APK.', icon: 'download' },
+                { num: '02', title: 'Verify SHA-256 Checksum', desc: 'Copy the listed SHA-256 hash from the Security & Integrity Panel and compare it using your file manager or HashDroid app.', icon: 'fingerprint' },
+                { num: '03', title: 'Enable Unknown Sources', desc: 'Open Android Settings → Apps → Special App Access → Install Unknown Apps and allow your browser or file manager.', icon: 'settings' },
+                { num: '04', title: 'Install & Launch', desc: 'Tap the downloaded APK file, confirm the installation prompt, and enjoy your app. Remember to uninstall conflicting signatures first.', icon: 'check-circle-2' }
+            ];
+            return `
+                <div class="max-w-3xl mx-auto">
+                    <div class="mb-8 text-center">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">APK Install Guide</h1>
+                        <p class="text-sm text-zinc-500 mt-2">Follow these 4 simple steps to safely install and verify APK files on Android.</p>
+                    </div>
+                    <div class="space-y-4">
+                        ${steps.map(s => `
+                            <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-5 sm:p-6 flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center font-mono font-bold text-sm shrink-0">
+                                    ${s.num}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-base flex items-center gap-2">
+                                        ${s.title}
+                                    </h3>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">${s.desc}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderChangelogView() {
+            return `
+                <div class="max-w-3xl mx-auto">
+                    <div class="mb-8">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Changelog</h1>
+                        <p class="text-sm text-zinc-500 mt-1">Chronological log of portal improvements, scanner upgrades, and index updates.</p>
+                    </div>
+                    <div class="space-y-4">
+                        ${CHANGELOG_DATA.map(item => `
+                            <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-5">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-sm text-zinc-900 dark:text-white">${item.version}</span>
+                                        <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-violet-500/10 text-violet-600 dark:text-violet-400">${item.type}</span>
+                                    </div>
+                                    <span class="text-xs text-zinc-500 font-mono">${item.date}</span>
+                                </div>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400">${item.desc}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStatusView() {
+            const services = [
+                { name: 'Web Portal (Next.js Edge)', uptime: '99.99%', latency: '28ms', status: 'Operational' },
+                { name: 'Download CDN Mirrors', uptime: '99.96%', latency: '44ms', status: 'Operational' },
+                { name: 'Search Index API', uptime: '100.0%', latency: '19ms', status: 'Operational' },
+                { name: '92-Engine Security Scanner', uptime: '99.92%', latency: '112ms', status: 'Operational' }
+            ];
+            return `
+                <div class="max-w-3xl mx-auto">
+                    <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 mb-6 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse-dot"></span>
+                            <div>
+                                <h2 class="font-bold text-emerald-700 dark:text-emerald-400">All Systems Operational</h2>
+                                <p class="text-xs text-emerald-600/80 dark:text-emerald-300/80">Last checked: Just now • Demo metrics</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">99.97% Uptime</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        ${services.map(s => `
+                            <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-4 sm:p-5 flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-semibold text-sm">${s.name}</div>
+                                    <div class="text-xs text-zinc-500 mt-0.5">Uptime: ${s.uptime} • Avg latency: ${s.latency}</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                    ${s.status}
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- APP DETAIL MODAL ---
+        function openAppModal(appId) {
+            const app = APPS_DATA.find(a => a.id === appId);
+            if (!app) return;
+            const related = APPS_DATA.filter(a => a.id !== appId).slice(0, 3);
+
+            const modalIconHtml = app.iconImg
+                ? `<div class="w-20 h-20 rounded-2xl bg-gradient-to-br ${app.gradient} flex items-center justify-center text-white shadow-xl shrink-0 overflow-hidden">
+                        <img src="${app.iconImg}" alt="${app.name}" class="w-full h-full object-cover" onerror="this.onerror=null;this.parentElement.innerHTML='<i data-lucide=\\'${app.icon}\\' class=\\'w-10 h-10\\'></i>';lucide.createIcons();">
+                   </div>`
+                : `<div class="w-20 h-20 rounded-2xl bg-gradient-to-br ${app.gradient} flex items-center justify-center text-white shadow-xl shrink-0">
+                        <i data-lucide="${app.icon}" class="w-10 h-10"></i>
+                   </div>`;
+
+            const modalBannerHtml = app.bannerImg
+                ? `<div class="-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 h-40 sm:h-48 overflow-hidden relative">
+                        <img src="${app.bannerImg}" alt="${app.name} Banner" class="w-full h-full object-cover" onerror="this.parentElement.style.display='none'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                   </div>`
+                : '';
+
+            const downloadBtnHtml = app.downloadUrl
+                ? `<a href="${app.downloadUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-emerald-500 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-violet-600/20 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-5 h-5"></i> Download APK (${app.size})
+                   </a>`
+                : `<button id="download-btn" onclick="startSimulatedDownload('${app.name}', '${app.size}')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-emerald-500 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-violet-600/20 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-5 h-5"></i> Download APK (${app.size})
+                   </button>`;
+
+            document.getElementById('app-detail-content').innerHTML = `
+                ${modalBannerHtml}
+                <div class="flex flex-col sm:flex-row items-start gap-5">
+                    ${modalIconHtml}
+                    <div class="flex-1 min-w-0 pr-8">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-violet-500/15 text-violet-600 dark:text-violet-400 border border-violet-500/25 shrink-0">${app.id}</span>
+                            <h2 class="text-2xl font-extrabold text-zinc-900 dark:text-white">${app.name}</h2>
+                        </div>
+                        <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">Apps Mods Premium</span>
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">${app.modTag}</span>
+                        </div>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-3 leading-relaxed">${app.name} Premium Apps</p>
+                    </div>
+                </div>
+
+                <!-- Specs Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+                    <div class="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                        <div class="text-[11px] text-zinc-500">Version</div>
+                        <div class="text-sm font-bold font-mono mt-0.5">${app.version}</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                        <div class="text-[11px] text-zinc-500">File Size</div>
+                        <div class="text-sm font-bold mt-0.5">${app.size}</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                        <div class="text-[11px] text-zinc-500">Android Req</div>
+                        <div class="text-sm font-bold mt-0.5">${app.android}</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                        <div class="text-[11px] text-zinc-500">Releaser</div>
+                        <div class="text-sm font-bold text-violet-500 mt-0.5">${app.releaser}</div>
+                    </div>
+                </div>
+
+                <!-- Simulated Download Button & Progress -->
+                <div class="mt-6">
+                    ${downloadBtnHtml}
+                    <div id="download-progress-wrap" class="hidden mt-3">
+                        <div class="flex justify-between text-xs font-medium mb-1">
+                            <span id="download-status-text" class="text-emerald-500">Starting secure mirror...</span>
+                            <span id="download-pct" class="font-mono">0%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                            <div id="download-bar" class="h-full bg-gradient-to-r from-violet-500 to-emerald-500 transition-all duration-200" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Apps -->
+                <div class="mt-8 pt-6 border-t border-zinc-200 dark:border-zinc-800">
+                    <h4 class="text-sm font-bold mb-3">Related Apps</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        ${related.map(r => `
+                            <button onclick="openAppModal('${r.id}')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-violet-500/50 text-left transition-colors">
+                                <div class="w-9 h-9 rounded-lg bg-gradient-to-br ${r.gradient} flex items-center justify-center text-white shrink-0">
+                                    <i data-lucide="${r.icon}" class="w-4 h-4"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold truncate">${r.name}</div>
+                                    <div class="text-[11px] text-zinc-500">${r.version}</div>
+                                </div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('app-detail-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            lucide.createIcons();
+        }
+
+        function closeAppModal() {
+            document.getElementById('app-detail-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function copyChecksum(hash) {
+            const el = document.createElement('textarea');
+            el.value = hash;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast('SHA-256 checksum copied to clipboard!', 'emerald');
+        }
+
+        function startSimulatedDownload(name, size) {
+            const btn = document.getElementById('download-btn');
+            const wrap = document.getElementById('download-progress-wrap');
+            const bar = document.getElementById('download-bar');
+            const pct = document.getElementById('download-pct');
+            const status = document.getElementById('download-status-text');
+
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+            wrap.classList.remove('hidden');
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 18) + 8;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    bar.style.width = '100%';
+                    pct.textContent = '100%';
+                    status.textContent = 'Demo download complete!';
+                    btn.innerHTML = `<i data-lucide="check" class="w-5 h-5"></i> Ready (${size})`;
+                    lucide.createIcons();
+                    showToast(`${name} demo download complete!`, 'emerald');
+                } else {
+                    bar.style.width = progress + '%';
+                    pct.textContent = progress + '%';
+                    status.textContent = `Downloading from edge mirror...`;
+                }
+            }, 220);
+        }
+
+        // --- SIGN IN & LEGAL MODALS ---
+        function openSignInModal() {
+            document.getElementById('signin-modal').classList.remove('hidden');
+        }
+        function closeSignInModal() {
+            document.getElementById('signin-modal').classList.add('hidden');
+        }
+        function handleSignInSubmit(e) {
+            e.preventDefault();
+            closeSignInModal();
+            showToast('Signed in successfully! (Demo Mode)', 'violet');
+        }
+
+        function openLegalModal(type) {
+            const title = document.getElementById('legal-modal-title');
+            const body = document.getElementById('legal-modal-body');
+            if (type === 'dmca') {
+                title.textContent = 'DMCA Notice';
+                body.innerHTML = '<p>MX Modder respects intellectual property rights. If you believe any indexed listing infringes your copyright, please submit a removal request with proof of ownership.</p><p>In this demo portal, all listings are illustrative mock entries.</p>';
+            } else if (type === 'disclaimer') {
+                title.textContent = 'Disclaimer';
+                body.innerHTML = '<p>This website is a UI/UX clone built for demonstration purposes. No real APK files or third-party binaries are hosted or distributed here.</p>';
+            } else {
+                title.textContent = 'Terms of Service';
+                body.innerHTML = '<p>By browsing this demo directory, you acknowledge that all download progress bars, checksums, and user authentication flows are simulated locally in your browser.</p>';
+            }
+            document.getElementById('legal-modal').classList.remove('hidden');
+        }
+        function closeLegalModal() {
+            document.getElementById('legal-modal').classList.add('hidden');
+        }
+
+        // --- TOAST NOTIFICATIONS ---
+        function showToast(message, color = 'violet') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderCol = color === 'emerald' ? 'border-emerald-500/40' : 'border-violet-500/40';
+            const textCol = color === 'emerald' ? 'text-emerald-500' : 'text-violet-500';
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white dark:bg-[#18181b] border ${borderCol} shadow-xl text-sm font-medium text-zinc-900 dark:text-white transition-all duration-300`;
+            toast.innerHTML = `<i data-lucide="info" class="w-4 h-4 ${textCol} shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Close modals on backdrop click
+        ['app-detail-modal', 'signin-modal', 'legal-modal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', (e) => {
+                if (e.target.id === id) {
+                    if (id === 'app-detail-modal') closeAppModal();
+                    if (id === 'signin-modal') closeSignInModal();
+                    if (id === 'legal-modal') closeLegalModal();
+                }
+            });
+        });
+
+        // Initial Boot
+        window.addEventListener('DOMContentLoaded', () => {
+            updateActiveNavLink();
+            renderView();
+        });
+    </script>
+</body>
+</html>
